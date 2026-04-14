@@ -1,0 +1,565 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap');
+
+:root {
+  --navy:       #0a1628;
+  --deep-blue:  #0d2244;
+  --ice:        #c8e6f7;
+  --snow:       #f0f6fc;
+  --steel:      #4a7fa5;
+  --accent:     #e8c547;
+  --accent-dim: #b8962a;
+  --red:        #c0392b;
+  --text-main:  #e8edf2;
+  --text-muted: #8aabb8;
+  --card-bg:    rgba(13, 34, 68, 0.75);
+  --border:     rgba(200, 230, 247, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(74, 127, 165, 0.25) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a7fa5' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  color: var(--text-main);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  color: var(--snow);
+}
+
+h1 { font-size: clamp(3.5rem, 10vw, 7rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--ice); }
+h3 { font-size: clamp(1.4rem, 3vw, 2rem); color: var(--accent); }
+
+p { color: var(--text-main); margin-bottom: 1.2rem; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--ice); }
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: var(--ice);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 5vw 8vh;
+  position: relative;
+  overflow: hidden;
+  background-image: url('img/hero-skiing.jpg');
+  background-size: cover;
+  background-position: center 30%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,22,40,0.2) 0%,
+    rgba(10,22,40,0.1) 40%,
+    rgba(10,22,40,0.85) 80%,
+    var(--navy) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.hero-title {
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--ice);
+  font-style: italic;
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+}
+
+.scroll-hint {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.scroll-hint::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+#page-nav {
+  background: var(--deep-blue);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+
+.page-nav-inner {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-nav-inner li a {
+  display: block;
+  padding: 1rem 1.75rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.page-nav-inner li a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+section {
+  padding: 6rem 5vw;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--steel);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 0 5vw;
+}
+
+#bucket-list .list-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.resort-tier {
+  list-style: none;
+  counter-reset: tier-counter;
+}
+
+.resort-tier > li {
+  counter-increment: tier-counter;
+  margin-bottom: 1.5rem;
+  padding-left: 0;
+}
+
+.tier-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.tier-label::before {
+  content: counter(tier-counter, decimal-leading-zero);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--steel);
+  letter-spacing: 0.05em;
+}
+
+.resort-tier ul {
+  list-style: none;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
+}
+
+.resort-tier ul li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 0.2rem 0;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.resort-tier ul li::before {
+  content: '—';
+  position: absolute;
+  left: -0.1rem;
+  color: var(--border);
+}
+
+#resorts-visited .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.resort-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.resort-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--steel);
+}
+
+.resort-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.8);
+  transition: filter 0.3s;
+}
+
+.resort-card:hover img { filter: saturate(1.1); }
+
+.resort-card-body {
+  padding: 1.25rem;
+}
+
+.resort-card-body h4 {
+  font-size: 1.2rem;
+  color: var(--snow);
+  margin-bottom: 0.25rem;
+}
+
+.resort-card-body .meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--steel);
+  text-transform: uppercase;
+}
+
+.resort-card-body p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.stars {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  margin-top: 0.4rem;
+}
+
+#wife-journey {
+  background: var(--deep-blue);
+  max-width: 100%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 6rem 5vw;
+}
+
+#wife-journey .inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.timeline {
+  position: relative;
+  margin-top: 3rem;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--steel), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+  padding-left: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -0.3rem;
+  top: 0.5rem;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.timeline-season {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-dim);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-item h4 {
+  color: var(--ice);
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0;
+}
+
+#video-section {
+  text-align: center;
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  margin-top: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+#data-section {
+  text-align: center;
+}
+
+.tableau-wrapper {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+#gear .gear-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.gear-category h4 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.gear-category ul {
+  list-style: none;
+  padding: 0;
+}
+
+.gear-category ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(200,230,247,0.05);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.gear-category ul li span.brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--steel);
+  letter-spacing: 0.05em;
+  align-self: center;
+}
+
+#photos .photo-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+#photos .photo-strip img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: saturate(0.75);
+  transition: filter 0.3s, transform 0.3s;
+  display: block;
+}
+
+#photos .photo-strip img:hover {
+  filter: saturate(1.15);
+  transform: scale(1.02);
+  z-index: 2;
+  position: relative;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 5vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-back a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s;
+}
+
+.footer-back a:hover { color: var(--accent); }
+
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.highlight { color: var(--accent); }
+
+.tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(74, 127, 165, 0.15);
+  border: 1px solid var(--steel);
+  color: var(--steel);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin: 0.15rem;
+}
+
+.tag.done { background: rgba(232, 197, 71, 0.1); border-color: var(--accent-dim); color: var(--accent); }
+.tag.next { background: rgba(192, 57, 43, 0.1); border-color: var(--red); color: #e74c3c; }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  section { padding: 4rem 5vw; }
+  #bucket-list .list-container { grid-template-columns: 1fr; }
+  #resorts-visited .card-grid { grid-template-columns: 1fr; }
+  #gear .gear-grid { grid-template-columns: 1fr; }
+  #photos .photo-strip { grid-template-columns: repeat(2, 1fr); }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .page-nav-inner { flex-wrap: wrap; }
+  .page-nav-inner li a { padding: 0.75rem 1rem; }
+}
